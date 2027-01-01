@@ -41,7 +41,7 @@ async def _try_wait_lock(
                 SELECT pg_advisory_xact_lock({1});
                 """
             ).format(
-                timeout.microseconds / 1000 if timeout else 0,
+                timeout.total_seconds() * 1000 if timeout else 0,
                 get_digest(lock_name),
             ),
         )
